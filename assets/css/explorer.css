@@ -1,0 +1,711 @@
+/* The project explorer: region buttons, filters, map, list and detail panel. All values come from tokens.css. */
+
+.explorer {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.explorer__controls {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* ---------- Region buttons: one is always pressed ---------- */
+
+.views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.view {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 3.75rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.view__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.view__scope {
+  font-size: var(--text-xs);
+  line-height: 1.3;
+  color: var(--color-text-muted);
+}
+
+.view:hover {
+  border-color: var(--color-accent);
+}
+
+.view:active {
+  background: var(--color-bg-raised);
+}
+
+.view[aria-pressed="true"] {
+  border-color: var(--color-contrast);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+}
+
+.view[aria-pressed="true"] .view__scope {
+  color: var(--color-on-contrast-muted);
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) auto;
+  gap: var(--space-sm);
+  align-items: end;
+}
+
+.filters__field {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.filters label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-field);
+  color: var(--color-field-text);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.filters input:hover,
+.filters select:hover {
+  border-color: var(--color-accent);
+}
+
+.filters input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* ---------- Map or list switch, narrow screens only ---------- */
+
+.panes {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.pane-button {
+  min-height: 2.75rem;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pane-button[aria-pressed="true"] {
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+}
+
+.pane-button:focus-visible {
+  outline-offset: -4px;
+}
+
+.explorer__summary {
+  max-width: none;
+  font-size: var(--text-sm);
+  color: var(--color-heading);
+}
+
+/* ---------- Map beside list ---------- */
+
+.explorer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "map list"
+    "detail list";
+  grid-template-rows: auto 1fr;
+  gap: var(--space-md) var(--space-xl);
+  align-items: start;
+}
+
+.explorer__map {
+  grid-area: map;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.explorer__list {
+  grid-area: list;
+}
+
+.detail {
+  grid-area: detail;
+}
+
+/* The map box appears only once scripts are running, so a page without scripts has no empty frame. */
+.map {
+  display: none;
+  height: clamp(20rem, 62vh, 38rem);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-band);
+  overflow: hidden;
+}
+
+.explorer--ready .map {
+  display: block;
+}
+
+.explorer--no-map .map {
+  display: none;
+}
+
+.map__status {
+  max-width: none;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.legend__mark {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: var(--color-accent);
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}
+
+.legend__mark--approx {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.legend__mark--state {
+  fill: var(--color-map-state);
+  stroke: var(--color-map-outline);
+  stroke-width: 1.5;
+}
+
+/* ---------- Plant list ---------- */
+
+.explorer__list {
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--shadow-raise);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.explorer--ready .explorer__list {
+  max-height: calc(clamp(20rem, 62vh, 38rem) + 9rem);
+  overflow-y: auto;
+  overscroll-behavior: auto;
+}
+
+.plants-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plant {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.plant:last-child {
+  border-bottom: 0;
+}
+
+.plant__name {
+  font-weight: 650;
+  color: var(--color-heading);
+  overflow-wrap: anywhere;
+}
+
+/* The name becomes a button when scripts run. Its hit area is the whole row. */
+.plant__select {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plant__select::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.plant:hover .plant__select {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.plant[aria-current="true"] {
+  background: var(--color-bg-raised);
+  box-shadow: inset 4px 0 0 var(--color-accent);
+}
+
+.plant__spec {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.plant__spec abbr {
+  font-weight: 650;
+  color: var(--color-heading);
+}
+
+.plant__spec b {
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.plant__process {
+  padding-inline: var(--space-2xs);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+}
+
+.plant__place,
+.plant__sector {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.plant__sector {
+  text-align: right;
+}
+
+.plant__precision {
+  white-space: nowrap;
+}
+
+/* A small mark before the place: filled dot for a site, open diamond for approximate, dash for not yet known. */
+.plant__place::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-xs);
+  border: 2px solid var(--color-accent);
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.plant__place--site::before {
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.plant__place--unresolved::before,
+.plant__place--state::before {
+  height: 0;
+  border-width: 2px 0 0;
+  border-color: var(--color-border-control);
+  transform: translateY(-3px);
+}
+
+.explorer__empty {
+  max-width: none;
+  padding: var(--space-lg) var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--color-accent-hover);
+}
+
+.explorer__note {
+  max-width: none;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Detail panel ---------- */
+
+.detail {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+}
+
+.detail:focus-visible {
+  outline-offset: 0;
+}
+
+.detail__hint {
+  color: var(--color-text-muted);
+}
+
+.detail__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.detail h3 {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.detail__status {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.detail__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-md);
+}
+
+.detail__facts dt {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.detail__facts dd {
+  color: var(--color-heading);
+  overflow-wrap: anywhere;
+}
+
+.detail__note {
+  max-width: none;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.detail__plants {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.detail__plants li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-md);
+  padding-block: var(--space-2xs);
+  border-top: 1px solid var(--color-rule);
+}
+
+.detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.detail img {
+  width: 100%;
+  max-width: 24rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Leaflet, restyled to the site ---------- */
+
+.map.leaflet-container {
+  background: var(--color-band);
+  font: inherit;
+  font-size: var(--text-xs);
+}
+
+/* Street tiles sit quietly under the outlines and pins. */
+.map .leaflet-tile-pane {
+  filter: grayscale(0.8) contrast(0.94) brightness(1.03);
+}
+
+.map .leaflet-control-attribution {
+  padding: 2px var(--space-xs);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  color: var(--color-text);
+  font-size: 0.6875rem;
+}
+
+.map .leaflet-control-attribution a {
+  color: var(--color-accent-hover);
+}
+
+.map .leaflet-bar {
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.map .leaflet-bar a,
+.map-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.map .leaflet-bar a:last-child {
+  border-bottom: 0;
+}
+
+.map .leaflet-bar a:hover,
+.map-button:hover {
+  background: var(--color-bg-raised);
+}
+
+.map-button {
+  width: auto;
+  padding-inline: var(--space-sm);
+  border: 1.5px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+}
+
+.map-button[aria-pressed="true"] {
+  border-color: var(--color-contrast);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+}
+
+.map .leaflet-marker-icon:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Pins: a filled dot is a site, an open diamond is approximate. The number is plants at that pin. */
+.pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pin__shape {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 3px solid var(--color-accent);
+  background: var(--color-bg);
+  box-shadow: 0 0 0 1.5px var(--color-bg);
+  transform: rotate(45deg);
+}
+
+.pin--site .pin__shape {
+  border-color: var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1.5px var(--color-accent);
+  transform: none;
+}
+
+.pin__count {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  min-width: 1.125rem;
+  padding-inline: 0.2rem;
+  border-radius: var(--radius-control);
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.pin--selected .pin__shape {
+  border-color: var(--color-contrast);
+  box-shadow: 0 0 0 3px var(--color-decor);
+}
+
+.pin--site.pin--selected .pin__shape {
+  background: var(--color-contrast);
+}
+
+.cluster {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-contrast);
+  color: var(--color-on-contrast);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--color-decor);
+}
+
+.state-label {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg);
+  pointer-events: none;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 59.99rem) {
+  .views {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters__field--search {
+    grid-column: 1 / -1;
+  }
+
+  .filters__clear {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .explorer--ready .panes {
+    display: grid;
+  }
+
+  .explorer__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "map"
+      "list"
+      "detail";
+    grid-template-rows: none;
+  }
+
+  .explorer--ready [data-pane-shown="list"] .explorer__map,
+  .explorer--ready [data-pane-shown="map"] .explorer__list {
+    display: none;
+  }
+
+  /* Nothing chosen yet: no empty panel under a long list. */
+  .detail:not(.detail--open) {
+    display: none;
+  }
+
+  /* The whole list is on the page: no inner scrolling to trap a thumb. */
+  .explorer--ready .explorer__list {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .map {
+    height: clamp(18rem, 58vh, 30rem);
+  }
+
+  /* With a plant chosen, its details ride at the foot of the screen while the explorer is in view. */
+  .detail--open {
+    position: sticky;
+    bottom: var(--space-xs);
+    z-index: calc(var(--z-float) + 1);
+    max-height: 60vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-raise);
+  }
+}
+
+@media (max-width: 27.99rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .view {
+    padding-inline: var(--space-sm);
+  }
+
+  .plant__sector {
+    display: none;
+  }
+}

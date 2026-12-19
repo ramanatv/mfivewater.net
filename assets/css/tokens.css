@@ -1,0 +1,119 @@
+/*
+  Design tokens. Every colour, size and timing on the site is defined here.
+  The specification these come from is DESIGN.md at the project root.
+  Fonts are self-hosted: Manrope and Inter, both SIL Open Font Licence.
+*/
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Raw palette */
+  --white: #ffffff;
+  --mist-blue: #eaf4f5; /* secondary surface */
+  --navy: #082638; /* headings, strong text, the dark sections */
+  --navy-deep: #051a27;
+  --teal: #007f86; /* primary action */
+  --teal-dark: #00676d;
+  --aqua: #25b8cf; /* decorative accent only: never small text on white */
+  --slate: #33495a; /* body text */
+  --slate-soft: #4d6373; /* secondary text */
+  --line: #d2dfe4; /* hairlines */
+  --line-strong: #6e8693; /* borders of controls */
+
+  /* Semantic colour */
+  --color-bg: var(--white);
+  --color-bg-raised: var(--mist-blue);
+  --color-band: var(--mist-blue);
+  --color-heading: var(--navy);
+  --color-text: var(--slate);
+  --color-text-muted: var(--slate-soft);
+  --color-rule: var(--line);
+  --color-border-control: var(--line-strong);
+  --color-accent: var(--teal);
+  --color-accent-hover: var(--teal-dark);
+  --color-on-accent: var(--white);
+  --color-decor: var(--aqua);
+  --color-contrast: var(--navy);
+  --color-on-contrast: var(--white);
+  --color-on-contrast-muted: #b9ccd6;
+  --color-closing: var(--navy);
+  --color-focus: var(--teal);
+  --color-focus-on-contrast: var(--aqua);
+  --color-field: var(--white);
+  --color-field-text: var(--navy);
+  --color-error-on-closing: #ffb4a8;
+  --color-rule-on-contrast: rgb(255 255 255 / 0.2);
+  --color-scrim: rgb(5 26 39 / 0.32);
+  --color-logo-plate: var(--white);
+  --color-map-land: var(--white);
+  --color-map-state: #cfe6ea;
+  --color-map-outline: #5f7c8a;
+  /* Content photographs are shown in their own colours. */
+  --photo-filter: none;
+
+  /* Type */
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* Figures use the body face with fixed-width digits, not a third font. */
+  --font-mono: var(--font-sans);
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --text-hero: clamp(1.875rem, 0.6rem + 5.6vw, 4.25rem);
+  --text-figure: clamp(2.5rem, 1.7rem + 3.6vw, 4.25rem);
+  --leading-tight: 1.06;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --measure: 64ch;
+
+  /* Space */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-section: clamp(3.5rem, 2.25rem + 5vw, 6.5rem);
+  --gutter: clamp(1rem, 0.2rem + 3.6vw, 3rem);
+  --container: 78rem;
+  --nav-height: 4.5rem;
+
+  /* Shape: small radii throughout, nothing pill-shaped */
+  --radius-sm: 6px;
+  --radius-control: 8px;
+
+  /* Depth: one soft shadow, tinted with navy */
+  --shadow-raise: 0 1px 2px rgb(8 38 56 / 0.06), 0 14px 30px -20px rgb(8 38 56 / 0.3);
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 640ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layers */
+  --z-float: 30;
+  --z-nav: 40;
+}
